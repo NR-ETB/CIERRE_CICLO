@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#003b7a">
+    <meta name="description" content="Segmentación local y automática de órdenes y retenciones.">
+    <title>Segmentador de Órdenes · ETB</title>
+    <link rel="icon" href="/app-icon.ico?v=1" sizes="any">
+    <link rel="icon" href="/app-icon.png?v=1" type="image/png">
+    <link rel="apple-touch-icon" href="/app-icon.png?v=1">
+    <link rel="stylesheet" href="/styles.css?v=5">
+    <script src="/index.js" defer></script>
+  </head>
+  <body class="home-page">
+    <div class="brand-canvas" aria-hidden="true"><span></span></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Segmentador de Órdenes, inicio">
+          <span class="brand-mark" aria-hidden="true"><img src="/etb-logo.png?v=2" alt="" width="72" height="57"></span>
+          <span class="brand-copy">
+            <strong>Segmentador de Órdenes</strong>
+            <small>Cierre de ciclo</small>
+          </span>
+        </a>
+        <span class="local-badge"><i></i> Procesamiento local y protegido</span>
+      </header>
+
+      <section class="hero-intro">
+        <div class="hero-copy">
+          <p class="eyebrow light">OPERACIÓN DE EXPERIENCIA</p>
+          <h1>Bases listas para enviar,<br><span>sin trabajo manual.</span></h1>
+          <p class="hero-text">
+            Carga órdenes o retenciones y obtén un CSV validado con las reglas de
+            cierre de ciclo. La estructura se detecta de forma automática.
+          </p>
+          <div class="hero-features" aria-label="Características">
+            <span><i>01</i> CSV y XLSX</span>
+            <span><i>02</i> Bases de hasta 2 GB</span>
+            <span><i>03</i> Validación automática</span>
+          </div>
+        </div>
+
+        <aside class="hero-signal" aria-label="Estado del sistema">
+          <span class="signal-orbit" aria-hidden="true"></span>
+          <p>Motor de segmentación</p>
+          <strong>Listo para procesar</strong>
+          <small>Los archivos permanecen en este equipo.</small>
+        </aside>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="workspace-main">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">NUEVO PROCESO</p>
+              <h2>Carga tus bases</h2>
+            </div>
+            <span class="step-chip">Paso 1 de 1</span>
+          </div>
+
+          <form id="upload-form" class="upload-card" novalidate>
+            <div class="upload-zones">
+              <label id="drop-zone" class="drop-zone" for="file-input">
+                <input id="file-input" type="file" accept=".csv,.xlsx" required>
+                <span class="upload-symbol" aria-hidden="true">↑</span>
+                <span class="file-type">OBLIGATORIA</span>
+                <strong id="drop-title">Base principal</strong>
+                <span id="drop-subtitle">Arrastra o selecciona · CSV o XLSX · máximo 2 GB</span>
+                <span id="file-pill" class="file-pill" hidden></span>
+              </label>
+
+              <label id="rf-drop-zone" class="drop-zone secondary-drop-zone" for="rf-file-input">
+                <input id="rf-file-input" type="file" accept=".csv,.xlsx">
+                <span class="upload-symbol rf-symbol" aria-hidden="true">RF</span>
+                <span class="file-type">CUANDO APLIQUE</span>
+                <strong id="rf-drop-title">Base de intenciones</strong>
+                <span id="rf-drop-subtitle">Para excluir el motivo por cuenta cuando no está en la base principal</span>
+                <span id="rf-file-pill" class="file-pill" hidden></span>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span>Fecha de corte · solo Retenciones</span>
+                <input id="cutoff-input" type="datetime-local" step="1" required>
+                <small>Las órdenes usan automáticamente el día actual de Bogotá. Retenciones toma D-1 de este corte.</small>
+              </label>
+              <button id="submit-button" class="primary-button" type="submit" disabled>
+                <span>Procesar base</span><b aria-hidden="true">→</b>
+              </button>
+            </div>
+
+            <div id="progress-panel" class="progress-panel" hidden aria-live="polite">
+              <div class="progress-head">
+                <span id="progress-message">Preparando archivo…</span>
+                <strong id="progress-percent">0%</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+              <p id="progress-detail">No cierres esta página mientras termina el proceso.</p>
+            </div>
+
+            <div id="error-box" class="error-box" hidden role="alert"></div>
+          </form>
+        </div>
+
+        <aside class="rules-card" aria-labelledby="rules-title">
+          <div class="rules-heading">
+            <span class="rules-icon" aria-hidden="true">✓</span>
+            <div><p class="eyebrow light">CONTROL OPERATIVO</p><h2 id="rules-title">Reglas activas</h2></div>
+          </div>
+
+          <ol class="rule-list">
+            <li><span class="rule-number">01</span><div><strong>Cambio de Plan</strong><p>Campos comerciales completos.</p></div></li>
+            <li><span class="rule-number">02</span><div><strong>Traslado Exitoso</strong><p>Estado RM-CA Exitoso.</p></div></li>
+            <li><span class="rule-number">03</span><div><strong>Cancelación Completada</strong><p>Estados exitosos y exclusión RF.</p></div></li>
+            <li><span class="rule-number">04</span><div><strong>Cancelación Pendiente</strong><p>Fecha de creación + 1 día.</p></div></li>
+            <li><span class="rule-number">05</span><div><strong>Retenciones</strong><p>FTTH · D-1 · Oferta, Cesión y Suspensión.</p></div></li>
+          </ol>
+
+          <div class="accuracy-note">
+            <span aria-hidden="true">↻</span>
+            <div><strong>Doble validación</strong><p>El CSV se relee y se reconcilian conteos y contenido antes de descargar.</p></div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="site-footer"><span>ETB · Cierre de Ciclo</span><span>Herramienta interna</span></footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#003b7a">
+    <meta name="description" content="Resumen de la segmentación de órdenes y retenciones.">
+    <title>Resumen · Segmentador de Órdenes · ETB</title>
+    <link rel="icon" href="/app-icon.ico?v=1" sizes="any">
+    <link rel="icon" href="/app-icon.png?v=1" type="image/png">
+    <link rel="apple-touch-icon" href="/app-icon.png?v=1">
+    <link rel="stylesheet" href="/styles.css?v=5">
+    <script src="/resumen.js" defer></script>
+  </head>
+  <body class="summary-page">
+    <div class="brand-canvas compact-canvas" aria-hidden="true"><span></span></div>
+    <main class="shell summary-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Segmentador de Órdenes, inicio">
+          <span class="brand-mark" aria-hidden="true"><img src="/etb-logo.png?v=2" alt="" width="72" height="57"></span>
+          <span class="brand-copy"><strong>Segmentador de Órdenes</strong><small>Cierre de ciclo</small></span>
+        </a>
+        <a class="text-link" href="/"><span aria-hidden="true">←</span> Procesar otra base</a>
+      </header>
+
+      <section id="loading-summary" class="summary-loading">
+        <span class="loader" aria-hidden="true"></span><p>Cargando el resumen…</p>
+      </section>
+
+      <section id="summary-content" hidden>
+        <div class="summary-hero">
+          <div>
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <p class="eyebrow light">PROCESO COMPLETADO</p>
+            <h1>Segmentación lista</h1>
+            <p id="summary-subtitle" class="hero-text"></p>
+          </div>
+          <a id="download-button" class="primary-button download-button" href="#"><span>Descargar CSV segmentado</span><b aria-hidden="true">↓</b></a>
+        </div>
+
+        <div class="metric-grid" aria-label="Conteos principales">
+          <article class="metric-card primary-metric"><span>Registros procesados</span><strong id="processed-count">—</strong><small>Filas leídas en la base</small></article>
+          <article class="metric-card"><span>Registros segmentados</span><strong id="segmented-count">—</strong><small>Incluidos en el CSV</small></article>
+          <article class="metric-card"><span id="eligible-label">Pendientes que cumplen 1 día</span><strong id="eligible-count">—</strong><small id="eligible-note">Según la fecha de corte</small></article>
+          <article class="metric-card validation-card"><span>Validación del archivo</span><strong class="validation-ok"><i>✓</i> OK</strong><small>Conteos reconciliados</small></article>
+        </div>
+
+        <section class="summary-panel">
+          <div class="panel-heading"><div><p class="eyebrow">RESULTADOS</p><h2>Detalle por segmento</h2></div><span id="cutoff-chip" class="cutoff-chip"></span></div>
+          <div class="table-wrap"><table><thead><tr><th>Segmento</th><th>Registros</th><th>Criterio aplicado</th></tr></thead><tbody id="segment-table-body"></tbody></table></div>
+        </section>
+
+        <div class="summary-columns">
+          <section class="summary-panel compact-panel">
+            <div class="panel-heading"><div><p class="eyebrow">CONTROL</p><h2>Integridad de datos</h2></div></div>
+            <dl class="detail-list">
+              <div><dt>Archivo</dt><dd id="source-file">—</dd></div>
+              <div><dt>Tipo de fuente</dt><dd id="source-type">—</dd></div>
+              <div><dt>Registros no segmentados</dt><dd id="ignored-count">—</dd></div>
+              <div><dt id="invalid-date-label">Fechas pendientes inválidas</dt><dd id="invalid-date-count">—</dd></div>
+              <div><dt>Control de contenido</dt><dd id="content-hash">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="summary-panel compact-panel">
+            <div class="panel-heading"><div><p class="eyebrow">OBSERVACIONES</p><h2>Alertas del proceso</h2></div></div>
+            <div id="warnings-list" class="warnings-list"></div>
+          </section>
+        </div>
+
+        <p class="retention-note">Los resultados locales se conservan durante 24 horas. Descarga el CSV antes de cerrar el trabajo.</p>
+      </section>
+
+      <section id="summary-error" class="error-box summary-error" hidden role="alert"></section>
+      <footer class="site-footer"><span>ETB · Cierre de Ciclo</span><span>Herramienta interna</span></footer>
+    </main>
+  </body>
+</html>

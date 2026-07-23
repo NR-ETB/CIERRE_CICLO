@@ -1,0 +1,2 @@
+# La aplicación usa únicamente la biblioteca estándar de Python.
+# No es necesario instalar paquetes externos.

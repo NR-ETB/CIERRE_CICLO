@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.py[cod]
+*.log
+instance/
+tmp*/
+*.csv
+*.xlsx
+outputs/
+.validation/
+.test-tmp/
+.test_tmp/
+.codex_spreadsheet_work/
+.agents/
+.codex/
+*.lnk

@@ -1,0 +1,13 @@
+.git
+.gitignore
+.codex
+.agents
+.env
+__pycache__/
+*.py[cod]
+*.log
+*.csv
+*.xlsx
+tests/
+instance/
+tmp*/
